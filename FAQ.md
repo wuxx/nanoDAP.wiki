@@ -3,6 +3,14 @@ DAP包含调试下载和串口2种功能，驱动说明如下：
 1. 调试下载不需要安装驱动（win7/win10）  
 2. 只有在win7下使用串口才需要安装串口驱动（win10一般自带串口驱动）  
 
+# 应该怎么下载接线？
+DAP下载接线说明：
+一般情况下接四根线使用，通过SWD接口下载，SWD为两线协议，时钟线SWCLK和数据线SWDIO，DAP上的丝印标记为 GND TCK/CK TMS/IO 3.3V，分别接目标板的 GND, SWCLK, SWDIO, 3.3V，注意目标板上的丝印可能为SWCLK/CLK/TCK，SWDIO/SWIO/IO/DIO/TMS等，均表示SWD接口的时钟和数据线，根据实际情况调整即可。
+若目标板有单独供电，则DAP无需供电，只需接3根线即可（不建议多个电源同时对目标芯片供电）。
+
+更多关于接线的说明参考此处[https://github.com/wuxx/nanoDAP/wiki/%E5%85%B3%E4%BA%8E%E6%8E%A5%E7%BA%BF%E8%AF%B4%E6%98%8E](https://github.com/wuxx/nanoDAP/wiki/%E5%85%B3%E4%BA%8E%E6%8E%A5%E7%BA%BF%E8%AF%B4%E6%98%8E)
+
+
 # 我想单独烧录hex或者bin文件，但不想安装keil或者iar之类的开发IDE，应该怎么办？
 DAP烧录单独hex或者bin推荐使用openocd或者pyocd，openocd可烧录市面上常见的芯片（如ST系列单片机），pyocd可根据芯片厂家提供的pack包即可烧录，使用上更加灵活，一般情况推荐使用pyocd进行烧录，我们分别集成提供了2种工具包，无需安装，只需下载下来即可使用，详细使用请参考仓库中的手册说明  
 - openocd:  
