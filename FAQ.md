@@ -21,7 +21,7 @@ DAP烧录单独hex或者bin推荐使用openocd或者pyocd，openocd可烧录市�
 # 无法正常烧录，提示SWD/JTAG Communication Failure，如何解决？
 DAP提示SWD/JTAG Communication Failure或者 RDDI DAP Error 问题排查方法  
 此种现象是DAP没有检测到目标芯片，什么都不接，出来的就是这个问题现象，最大可能性是接线不对或者接触不良，可根据以下方法排查  
-0. 打开Keil Debug -> Settings 标签页检查，注意SWJ勾选框必须勾选  
+0. 打开Keil Debug -> Settings 标签页检查，注意SWJ勾选框必须勾选 
 1. 检查一下接线是否接错，或者接触不良，重新插拔，或者换组杜邦线试试看（注意：杜邦线长度最好不要超过30cm）  
 2. 排查目标板供电是否充足，若目标板功耗较高，尝试目标板单独供电，DAP不对其供电  
 3. 尝试换一块板子试试看，检查是否下载器问题  
